@@ -3,6 +3,9 @@
 aswf-aces-amf-lib — Lightweight reference library for ACES Metadata Files (AMF).
 
 Example usage:
+
+.. code-block:: python
+
     from aswf.aces.amf_lib import load_amf, save_amf
 
     # Read an AMF file
