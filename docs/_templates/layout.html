@@ -1,0 +1,82 @@
+{% extends "basic/layout.html" %}
+
+{% block htmltitle %}
+{% if title|striptags == docstitle|striptags %}
+<title>{{ title|striptags|e }}</title>
+{% else %}
+<title>{{ title|striptags|e }} — {{ docstitle|striptags|e }}</title>
+{% endif %}
+{% endblock %}
+
+{% block relbar1 %}{% endblock %}
+{% block relbar2 %}{% endblock %}
+
+{% block content %}
+<div class="site-layout">
+<aside id="site-sidebar" class="sidebar" aria-label="Site navigation">
+  <a class="brand" href="{{ pathto('index')|e }}">
+    <img class="logo-image logo-image-light" src="{{ pathto('_static/aces-primary-color.svg', 1)|e }}"
+         alt="ACES — Academy Color Encoding System">
+    <img class="logo-image logo-image-dark" src="{{ pathto('_static/aces-full-white.svg', 1)|e }}"
+         alt="ACES — Academy Color Encoding System">
+    <span class="brand-title">AMF Reference Library</span>
+    <small>Python package documentation</small>
+  </a>
+
+  <form class="searchbox" action="{{ pathto('search')|e }}" method="get" role="search">
+    <label class="visually-hidden" for="doc-search">Search documentation</label>
+    <input class="search" id="doc-search" type="search" name="q" placeholder="Search documentation…"
+           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  </form>
+
+  <nav class="site-nav" aria-label="Documentation">
+    <div class="group">Start here</div>
+    <a href="{{ pathto('index')|e }}"{% if pagename == 'index' %} class="active" aria-current="page"{% endif %}>AMF Reference Library</a>
+    <a href="{{ pathto('getting-started')|e }}"{% if pagename == 'getting-started' %} class="active" aria-current="page"{% endif %}>Installation &amp; quickstart</a>
+
+    <div class="group">Guides</div>
+    <a href="{{ pathto('guides/create-amf')|e }}"{% if pagename == 'guides/create-amf' %} class="active" aria-current="page"{% endif %}>Create and write an AMF</a>
+    <a href="{{ pathto('guides/add-looks')|e }}"{% if pagename == 'guides/add-looks' %} class="active" aria-current="page"{% endif %}>Add looks to an AMF</a>
+    <a href="{{ pathto('guides/validation')|e }}"{% if pagename == 'guides/validation' %} class="active" aria-current="page"{% endif %}>Validation &amp; errors</a>
+
+    <div class="group">Reference</div>
+    <a href="{{ pathto('reference')|e }}"{% if pagename == 'reference' %} class="active" aria-current="page"{% endif %}>Package versions</a>
+    <a class="subnav{% if pagename == 'reference/utils' %} active{% endif %}" href="{{ pathto('reference/utils')|e }}"{% if pagename == 'reference/utils' %} aria-current="page"{% endif %}>aswf-aces-amf-utils</a>
+    <a class="subnav subnav-deeper{% if pagename == 'reference/cli' %} active{% endif %}" href="{{ pathto('reference/cli')|e }}"{% if pagename == 'reference/cli' %} aria-current="page"{% endif %}>amf CLI</a>
+    <a class="subnav{% if pagename == 'reference/lib' %} active{% endif %}" href="{{ pathto('reference/lib')|e }}"{% if pagename == 'reference/lib' %} aria-current="page"{% endif %}>aswf-aces-amf-lib</a>
+    <a class="subnav subnav-deeper{% if pagename == 'reference/schema-models' %} active{% endif %}" href="{{ pathto('reference/schema-models')|e }}"{% if pagename == 'reference/schema-models' %} aria-current="page"{% endif %}>AMF schema models</a>
+    <a class="subnav{% if pagename == 'reference/transforms' %} active{% endif %}" href="{{ pathto('reference/transforms')|e }}"{% if pagename == 'reference/transforms' %} aria-current="page"{% endif %}>aswf-aces-transforms</a>
+    <a class="subnav{% if pagename == 'reference/common' %} active{% endif %}" href="{{ pathto('reference/common')|e }}"{% if pagename == 'reference/common' %} aria-current="page"{% endif %}>aswf-aces-common</a>
+  </nav>
+
+  <div class="sidefoot">AMF Python packages<br>Built with Sphinx</div>
+</aside>
+
+<main id="site-main" class="page">
+  <header class="top">
+    <span>AMF Reference Library</span>
+    <button id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+  <div class="breadcrumb"><a href="{{ pathto('index')|e }}">Documentation</a> / {{ title|striptags|e }}</div>
+
+  <article class="document" role="main">
+    {% block body %}{{ body }}{% endblock %}
+  </article>
+
+  {% if prev or next %}
+  <nav class="pager" aria-label="Page navigation">
+    {% if prev %}<a href="{{ prev.link|e }}">← {{ prev.title|striptags|e }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{{ next.link|e }}">{{ next.title|striptags|e }} →</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  <footer class="footer">
+    © {{ copyright }}{% if show_sphinx %}<br>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> {{ sphinx_version }}.{% endif %}
+  </footer>
+</main>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}
